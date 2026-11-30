@@ -48,9 +48,9 @@ const OUTPUTS = [
   { t: '20+ shipped', s: 'And counting' },
 ];
 const CHAPTERS = [
-  ['01', 'The cell', 'A battery cannot tell you how full it is.'],
-  ['02', 'The signal', 'So I made it listen: ultrasound through the cell, read against its swelling and voltage.'],
-  ['03', 'The network', 'A network turns raw signal into something useful. The same habit runs through everything I build.'],
+  ['01', 'The problem', "A lithium-ion cell can't tell you how full it is. Voltage barely moves across most of the charge, so the usual gauges guess."],
+  ['02', 'The signal', 'So I made it listen. Ultrasound pulses through the cell, read alongside its voltage and swelling, become the inputs to a machine-learning model.'],
+  ['03', 'The network', 'An LSTM I built from first principles turns those signals into state of charge, holding error under 1% on drive cycles it has never seen.'],
   ['04', 'The work', 'And it resolves into things that shipped.'],
 ];
 const FIG = ["fig.1 \u00b7 a forward pass, if the network's only job were to compute me.", 'Yes, I know that is not how inference works.'];
@@ -114,6 +114,14 @@ transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1
 .ph-cht{display:block;font-size:clamp(2.6rem,4.2vw,4.4rem);font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--ph-ink);text-shadow:0 0 12px var(--ph-paper),0 0 4px var(--ph-paper)}
 .ph-chs{display:block;margin-top:10px;font-size:clamp(15px,1.45vw,21px);line-height:1.45;color:var(--ph-ink2);max-width:32ch;text-wrap:pretty;text-shadow:0 0 12px var(--ph-paper),0 0 4px var(--ph-paper)}
 @media (max-width:900px){.ph-cht{font-size:clamp(1.7rem,7vw,2.3rem)}.ph-chs{font-size:15px}.ph-chn{font-size:12px}}
+.ph-chapter-top{left:50%;bottom:auto;top:clamp(76px,9vh,100px);transform:translateX(-50%);width:min(860px,calc(100% - 40px));height:clamp(160px,24vh,200px);text-align:center}
+.ph-chapter-top .ph-ch{top:0;bottom:auto;transform:translate3d(0,-18px,0)}
+.ph-chapter-top .ph-ch.is-on{transform:none}
+.ph-chapter-top .ph-cht{font-size:clamp(1.9rem,2.8vw,2.7rem)}
+.ph-chapter-top .ph-chn{margin-bottom:2px}
+.ph-chapter-top .ph-cht,.ph-chapter-top .ph-chs{text-shadow:0 0 14px var(--ph-paper),0 0 8px var(--ph-paper),0 0 3px var(--ph-paper)}
+.ph-chapter-top .ph-chs{max-width:60ch;margin:10px auto 0;font-size:clamp(15px,1.25vw,18px)}
+@media (max-width:900px){.ph-chapter-top .ph-cht{font-size:clamp(1.6rem,7vw,2.1rem)}.ph-chapter-top .ph-chs{font-size:15px}}
 .ph-fig{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(22px,5vh,48px);max-width:none;text-align:right;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.6;color:var(--ph-ink2);text-shadow:0 0 12px var(--ph-paper),0 0 4px var(--ph-paper);opacity:0;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
 .ph-fig span{display:block;white-space:nowrap}
 .ph-fig.is-on{opacity:1}
@@ -140,6 +148,8 @@ font:600 13px/1 var(--font-sans,"Inter",system-ui,sans-serif);color:var(--ph-ink
 .ph-compact .ph-stage{position:relative;inset:auto;height:clamp(300px,52svh,520px);flex:none}
 .ph-compact .ph-chapter{left:20px;bottom:18px;height:112px;width:calc(100% - 170px)}
 .ph-compact .ph-cht{font-size:19px}.ph-compact .ph-chs{font-size:14px;max-width:34ch}
+.ph-compact .ph-chapter-top{left:50%;top:14px;bottom:auto;width:calc(100% - 32px);height:150px;transform:translateX(-50%)}
+.ph-compact .ph-chapter-top .ph-cht{font-size:22px}.ph-compact .ph-chapter-top .ph-chs{font-size:13.5px;max-width:36ch;margin-top:6px;line-height:1.4}
 .ph-figrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
 .ph-figrow .ph-fig{margin:0;flex:1 1 auto}
 .ph-figrow .ph-btn{position:static;flex:none}
@@ -260,13 +270,15 @@ async function createInstance(container, o) {
   }
 
   const chapterBox = h('div', P + 'chapter');
-  const chEls = CHAPTERS.map(([n, t, s]) => {
+  /* chapters 01-03 sit top-centre, clear of the model; 04 keeps the bottom-left slot */
+  const chapterTop = h('div', P + 'chapter ' + P + 'chapter-top');
+  const chEls = CHAPTERS.map(([n, t, s], i) => {
     const d = h('div', P + 'ch');
     d.append(h('span', P + 'chn', n), h('span', P + 'cht', t), h('span', P + 'chs', s));
-    chapterBox.appendChild(d);
+    (i < 3 ? chapterTop : chapterBox).appendChild(d);
     return d;
   });
-  overlay.appendChild(chapterBox);
+  overlay.append(chapterTop, chapterBox);
 
   let figEl = null, cueEl = null, tickEls = [];
   if (!compact) {
