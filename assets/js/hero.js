@@ -121,6 +121,9 @@ transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1
 .ph-chapter-top .ph-chn{margin-bottom:2px}
 .ph-chapter-top .ph-cht,.ph-chapter-top .ph-chs{text-shadow:0 0 14px var(--ph-paper),0 0 8px var(--ph-paper),0 0 3px var(--ph-paper)}
 .ph-chapter-top .ph-chs{text-wrap:balance;max-width:34ch;margin:12px auto 0;font-size:clamp(18px,1.6vw,23px);font-weight:500;line-height:1.35;color:var(--ph-ink);text-shadow:0 0 18px var(--ph-paper),0 0 12px var(--ph-paper),0 0 8px var(--ph-paper),0 0 4px var(--ph-paper),0 0 2px var(--ph-paper)}
+.ph-chapter-top{--pv:140px;height:clamp(320px,42vh,360px)}
+.ph-chapter-top .ph-ch.is-prev{opacity:.55;transform:scale(.8);transform-origin:50% 0;filter:none}
+.ph-chapter-top.has-prev .ph-ch.is-on{transform:translate3d(0,var(--pv),0)}
 @media (max-width:900px){.ph-chapter-top .ph-cht{font-size:clamp(1.6rem,7vw,2.1rem)}.ph-chapter-top .ph-chs{font-size:17px}}
 .ph-name{position:absolute;left:50%;top:clamp(92px,11vh,124px);z-index:3;transform:translate3d(-50%,16px,0);width:min(900px,calc(100% - 40px));text-align:center;pointer-events:none;opacity:0;filter:blur(6px);
 font-size:clamp(2.6rem,5.2vw,5.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.02;color:var(--ph-ink);text-shadow:0 0 14px var(--ph-paper),0 0 6px var(--ph-paper),0 0 2px var(--ph-paper);
@@ -160,6 +163,9 @@ font:600 13px/1 var(--font-sans,"Inter",system-ui,sans-serif);color:var(--ph-ink
 .ph-compact .ph-chapter-top{left:50%;top:14px;bottom:auto;width:calc(100% - 32px);height:150px;transform:translateX(-50%)}
 .ph-compact .ph-chapter-top{top:0;width:100%;height:170px}
 .ph-compact .ph-chapter-top .ph-ch{padding:14px 16px 26px;background:linear-gradient(to bottom,var(--ph-paper) 0%,var(--ph-paper) 72%,rgba(245,243,232,0) 100%)}
+.ph-compact .ph-chapter-top{--pv:50px;height:230px}
+.ph-compact .ph-chapter-top .ph-ch.is-prev{transform:scale(.9)}
+.ph-compact .ph-chapter-top .ph-ch.is-prev .ph-chs{display:none}
 .ph-compact .ph-chapter-top .ph-cht{font-size:22px}.ph-compact .ph-chapter-top .ph-chs{font-size:16px;max-width:30ch;margin-top:6px;line-height:1.35}
 .ph-figrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
 .ph-figrow .ph-fig{margin:0;flex:1 1 auto}
@@ -890,7 +896,7 @@ async function createInstance(container, o) {
   }
 
   /* ----- state + per-frame update */
-  const st = { ps: 0, prevPs: -1, moved: true, par: false, time: 0, yaw: 0.5, yawBase: 0.5, chap: -1, lastTick: -1, cardW: 0 };
+  const st = { ps: 0, prevPs: -1, moved: true, par: false, time: 0, yaw: 0.5, yawBase: 1.1, chap: -1, lastTick: -1, cardW: 0 };
   const lastOp = new Map();
   function setOp(el, v, tf) {
     const k = el;
@@ -908,7 +914,7 @@ async function createInstance(container, o) {
     const planeY = lerp(-1.65, 0.15, eio(seg(ps, 0.08, 0.28)));
     clip.constant = -planeY;
     st.yawBase += dt * 0.1 * (1 - seg(ps, 0, 0.06));
-    cell.rotation.y = st.yawBase + 1.6 * Math.min(ps, 0.3);
+    cell.rotation.y = st.yawBase + 0.4 * Math.min(ps, 0.3);
     ringMat.opacity = smooth(seg(ps, 0.075, 0.1)) * (1 - 0.7 * seg(ps, 0.3, 0.42)) * (ps < 0.28 ? 1 : 1);
     cutRing.position.y = planeY;
     // act 2: transducers, pulse, trace, cable
@@ -987,7 +993,7 @@ async function createInstance(container, o) {
     // ----- overlays
     // chapter
     let ch = ps < 0.08 ? -1 : ps < 0.28 ? 0 : ps < 0.48 ? 1 : ps < 0.71 ? 2 : 3;
-    if (ch !== st.chap) { st.chap = ch; chEls.forEach((e, i) => e.classList.toggle('is-on', i === ch)); tickEls.forEach((e, i) => e.classList.toggle('is-on', i === ch)); }
+    if (ch !== st.chap) { st.chap = ch; chEls.forEach((e, i) => { e.classList.toggle('is-on', i === ch); e.classList.toggle('is-prev', ch >= 1 && ch <= 2 && i === ch - 1); }); chapterTop.classList.toggle('has-prev', ch >= 1 && ch <= 2); tickEls.forEach((e, i) => e.classList.toggle('is-on', i === ch)); }
     if (cueEl) cueEl.classList.toggle('is-on', ps < 0.03);
     if (figEl) figEl.classList.toggle('is-on', ps > 0.5);
     nameEl.classList.toggle('is-on', ps >= 0.995);
