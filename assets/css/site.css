@@ -619,13 +619,15 @@ html:not(.js) .lstm-fig{display:block}
 .replay[hidden]{display:none}
 /* hero: the pill sits right-aligned just above the fig.1 caption (two 17px lines at the caption's own inset), so the two never collide */
 #top .replay{right:clamp(20px,3vw,40px);bottom:calc(clamp(22px,5vh,48px) + 46px)}
-.next-cue{position:absolute;left:50%;margin-left:-100px;width:200px;bottom:calc(clamp(14px,3vh,26px) + 64px);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:var(--text-2);text-decoration:none;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .6s ease,transform .6s ease;text-align:center}
+.next-cue{position:absolute;left:50%;margin-left:-130px;width:260px;bottom:calc(clamp(14px,3vh,26px) + 64px);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--accent);text-decoration:none;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .6s ease,transform .6s ease;text-align:center}
 .next-cue.is-on{opacity:1;transform:none;pointer-events:auto}
-.next-cue:not(.is-on) i::after{animation:none}
-.next-cue span{white-space:nowrap;font:500 11px/1 var(--font-sans,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase}
-.next-cue i{position:relative;display:block;width:1px;height:40px;background:var(--line-strong)}
-.next-cue i::after{content:"";position:absolute;left:-1.5px;top:0;width:4px;height:4px;border-radius:50%;background:var(--accent);animation:next-cue 2.4s cubic-bezier(.65,0,.35,1) infinite}
-.next-cue:hover{color:var(--accent)}
-@keyframes next-cue{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(36px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.next-cue{transition:none;transform:none}.next-cue i::after{animation:none;top:18px}}
+.next-cue span{white-space:nowrap;font:700 15px/1 var(--font-sans,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px;background:var(--paper,#F5F3E8);border:1.5px solid var(--accent);box-shadow:0 6px 18px -8px rgba(30,72,224,.45)}
+.next-cue i{position:relative;display:block;width:22px;height:22px;animation:next-cue 1.5s ease-in-out infinite}
+.next-cue i::before,.next-cue i::after{content:"";position:absolute;left:3px;width:13px;height:13px;border-right:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(45deg);border-radius:2px}
+.next-cue i::before{top:0;opacity:.45}
+.next-cue i::after{top:8px}
+.next-cue:not(.is-on) i{animation:none}
+.next-cue:hover span{background:var(--accent);color:#fff}
+@keyframes next-cue{0%,100%{transform:translateY(-3px)}50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.next-cue{transition:none;transform:none}.next-cue i{animation:none}}
