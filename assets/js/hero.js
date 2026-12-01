@@ -48,9 +48,9 @@ const OUTPUTS = [
   { t: '20+ shipped', s: 'And counting' },
 ];
 const CHAPTERS = [
-  ['01', 'The problem', "A lithium-ion cell can't tell you how full it is. Voltage barely moves across most of the charge, so the usual gauges guess."],
-  ['02', 'The signal', 'So I made it listen. Ultrasound pulses through the cell, read alongside its voltage and swelling, become the inputs to a machine-learning model.'],
-  ['03', 'The network', 'An LSTM I built from first principles turns those signals into state of charge, holding error under 1% on drive cycles it has never seen.'],
+  ['01', 'The problem', "A battery can't say how full it is. Its voltage barely moves, so gauges guess."],
+  ['02', 'The signal', 'So I made it listen. Ultrasound, voltage and swelling feed a model.'],
+  ['03', 'The network', 'An LSTM I built from scratch reads it. Under 1% error on drive cycles it has never seen.'],
   ['04', 'The work', 'And it resolves into things that shipped.'],
 ];
 const FIG = ["fig.1 \u00b7 a forward pass, if the network's only job were to compute me.", 'Yes, I know that is not how inference works.'];
@@ -120,8 +120,8 @@ transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1
 .ph-chapter-top .ph-cht{font-size:clamp(1.9rem,2.8vw,2.7rem)}
 .ph-chapter-top .ph-chn{margin-bottom:2px}
 .ph-chapter-top .ph-cht,.ph-chapter-top .ph-chs{text-shadow:0 0 14px var(--ph-paper),0 0 8px var(--ph-paper),0 0 3px var(--ph-paper)}
-.ph-chapter-top .ph-chs{max-width:60ch;margin:10px auto 0;font-size:clamp(15px,1.25vw,18px)}
-@media (max-width:900px){.ph-chapter-top .ph-cht{font-size:clamp(1.6rem,7vw,2.1rem)}.ph-chapter-top .ph-chs{font-size:15px}}
+.ph-chapter-top .ph-chs{text-wrap:balance;max-width:34ch;margin:12px auto 0;font-size:clamp(18px,1.6vw,23px);font-weight:500;line-height:1.35;color:var(--ph-ink);text-shadow:0 0 18px var(--ph-paper),0 0 12px var(--ph-paper),0 0 8px var(--ph-paper),0 0 4px var(--ph-paper),0 0 2px var(--ph-paper)}
+@media (max-width:900px){.ph-chapter-top .ph-cht{font-size:clamp(1.6rem,7vw,2.1rem)}.ph-chapter-top .ph-chs{font-size:17px}}
 .ph-name{position:absolute;left:50%;top:clamp(92px,11vh,124px);z-index:3;transform:translate3d(-50%,16px,0);width:min(900px,calc(100% - 40px));text-align:center;pointer-events:none;opacity:0;filter:blur(6px);
 font-size:clamp(2.6rem,5.2vw,5.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.02;color:var(--ph-ink);text-shadow:0 0 14px var(--ph-paper),0 0 6px var(--ph-paper),0 0 2px var(--ph-paper);
 transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1)}
@@ -153,10 +153,14 @@ font:600 13px/1 var(--font-sans,"Inter",system-ui,sans-serif);color:var(--ph-ink
 /* compact (mobile and coarse): stage on top, cards in a grid underneath */
 .ph-compact{position:relative;inset:auto;display:flex;flex-direction:column;overflow:hidden}
 .ph-compact .ph-stage{position:relative;inset:auto;height:clamp(300px,52svh,520px);flex:none}
-.ph-compact .ph-chapter{left:20px;bottom:18px;height:112px;width:calc(100% - 170px)}
+.ph-compact .ph-chapter{left:16px;bottom:14px;height:112px;width:calc(100% - 150px)}
+.ph-compact .ph-chapter:not(.ph-chapter-top) .ph-ch{padding:10px 12px;border-radius:12px;background:rgba(245,243,232,.9)}
+.ph-compact .ph-chapter:not(.ph-chapter-top) .ph-chs{color:var(--ph-ink)}
 .ph-compact .ph-cht{font-size:19px}.ph-compact .ph-chs{font-size:14px;max-width:34ch}
 .ph-compact .ph-chapter-top{left:50%;top:14px;bottom:auto;width:calc(100% - 32px);height:150px;transform:translateX(-50%)}
-.ph-compact .ph-chapter-top .ph-cht{font-size:22px}.ph-compact .ph-chapter-top .ph-chs{font-size:13.5px;max-width:36ch;margin-top:6px;line-height:1.4}
+.ph-compact .ph-chapter-top{top:0;width:100%;height:170px}
+.ph-compact .ph-chapter-top .ph-ch{padding:14px 16px 26px;background:linear-gradient(to bottom,var(--ph-paper) 0%,var(--ph-paper) 72%,rgba(245,243,232,0) 100%)}
+.ph-compact .ph-chapter-top .ph-cht{font-size:22px}.ph-compact .ph-chapter-top .ph-chs{font-size:16px;max-width:30ch;margin-top:6px;line-height:1.35}
 .ph-figrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
 .ph-figrow .ph-fig{margin:0;flex:1 1 auto}
 .ph-figrow .ph-btn{position:static;flex:none}
