@@ -122,6 +122,13 @@ transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1
 .ph-chapter-top .ph-cht,.ph-chapter-top .ph-chs{text-shadow:0 0 14px var(--ph-paper),0 0 8px var(--ph-paper),0 0 3px var(--ph-paper)}
 .ph-chapter-top .ph-chs{max-width:60ch;margin:10px auto 0;font-size:clamp(15px,1.25vw,18px)}
 @media (max-width:900px){.ph-chapter-top .ph-cht{font-size:clamp(1.6rem,7vw,2.1rem)}.ph-chapter-top .ph-chs{font-size:15px}}
+.ph-name{position:absolute;left:50%;top:clamp(92px,11vh,124px);z-index:3;transform:translate3d(-50%,16px,0);width:min(900px,calc(100% - 40px));text-align:center;pointer-events:none;opacity:0;filter:blur(6px);
+font-size:clamp(2.6rem,5.2vw,5.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.02;color:var(--ph-ink);text-shadow:0 0 14px var(--ph-paper),0 0 6px var(--ph-paper),0 0 2px var(--ph-paper);
+transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1)}
+.ph-name.is-on{opacity:1;transform:translate3d(-50%,0,0);filter:none}
+.ph-compact .ph-name{position:relative;left:auto;top:auto;width:auto;margin:0;padding:20px 16px 4px;transform:translate3d(0,12px,0);font-size:clamp(2rem,9.5vw,2.8rem)}
+.ph-compact .ph-name.is-on{transform:none}
+@media (prefers-reduced-motion:reduce){.ph-name{transition-duration:.01ms;filter:none}.ph-name.is-on{opacity:1}}
 .ph-fig{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(22px,5vh,48px);max-width:none;text-align:right;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.6;color:var(--ph-ink2);text-shadow:0 0 12px var(--ph-paper),0 0 4px var(--ph-paper);opacity:0;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
 .ph-fig span{display:block;white-space:nowrap}
 .ph-fig.is-on{opacity:1}
@@ -279,6 +286,11 @@ async function createInstance(container, o) {
     return d;
   });
   overlay.append(chapterTop, chapterBox);
+  /* the network's output resolves into a name once the forward pass has finished */
+  const nameEl = h('div', P + 'name', 'Aaditya Kalwani');
+  nameEl.setAttribute('aria-hidden', 'true');
+  if (compact) root.insertBefore(nameEl, stage); /* in flow above the network, so it never overlaps it on narrow screens */
+  else overlay.appendChild(nameEl);
 
   let figEl = null, cueEl = null, tickEls = [];
   if (!compact) {
@@ -974,6 +986,7 @@ async function createInstance(container, o) {
     if (ch !== st.chap) { st.chap = ch; chEls.forEach((e, i) => e.classList.toggle('is-on', i === ch)); tickEls.forEach((e, i) => e.classList.toggle('is-on', i === ch)); }
     if (cueEl) cueEl.classList.toggle('is-on', ps < 0.03);
     if (figEl) figEl.classList.toggle('is-on', ps > 0.5);
+    nameEl.classList.toggle('is-on', ps >= 0.995);
     // chips
     if (!compact) {
       const anchors = [[CELL_X - 0.8, 1.25, 0.6], [CELL_X + 0.3, 1.78, 0], [xA, TY - 0.52, 0]];
