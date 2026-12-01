@@ -19,3 +19,4 @@ forward-pass-hero.html
 
 # Screenshots at the root (og.jpg is kept: it is a .jpg and is the link-preview image)
 /*.png
+!/og.png
