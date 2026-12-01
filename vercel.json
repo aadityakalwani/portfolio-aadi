@@ -1,4 +1,14 @@
 {
+  "rewrites": [
+    {
+      "source": "/rfid/privacy",
+      "destination": "/rfid/privacy.html"
+    },
+    {
+      "source": "/rfid/support",
+      "destination": "/rfid/support.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
