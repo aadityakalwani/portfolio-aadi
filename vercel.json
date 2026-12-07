@@ -7,11 +7,19 @@
     {
       "source": "/rfid/support",
       "destination": "/rfid/support.html"
+    },
+    {
+      "source": "/:slug(all-points-plumbing|brow-works|coop-kitchen|d-r-vowles-son|garden-cafe-frome|gassmiths|hair-and-beauty-lounge-corsham|interaction-of-bath|j-c-g-electrical|markus-electrical|marlborough-tavern|midsomer-solartech|n-b-avis|network-heating|r1-electrical-bath|sotto-sotto|spellers-sparks|the-babington-clinic|the-pulteney-arms|the-silver-shop-of-bath|vizion-hair-design)",
+      "destination": "https://bath-concepts.vercel.app/:slug"
+    },
+    {
+      "source": "/:slug(all-points-plumbing|brow-works|coop-kitchen|d-r-vowles-son|garden-cafe-frome|gassmiths|hair-and-beauty-lounge-corsham|interaction-of-bath|j-c-g-electrical|markus-electrical|marlborough-tavern|midsomer-solartech|n-b-avis|network-heating|r1-electrical-bath|sotto-sotto|spellers-sparks|the-babington-clinic|the-pulteney-arms|the-silver-shop-of-bath|vizion-hair-design)/:path*",
+      "destination": "https://bath-concepts.vercel.app/:slug/:path*"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!(?:all-points-plumbing|brow-works|coop-kitchen|d-r-vowles-son|garden-cafe-frome|gassmiths|hair-and-beauty-lounge-corsham|interaction-of-bath|j-c-g-electrical|markus-electrical|marlborough-tavern|midsomer-solartech|n-b-avis|network-heating|r1-electrical-bath|sotto-sotto|spellers-sparks|the-babington-clinic|the-pulteney-arms|the-silver-shop-of-bath|vizion-hair-design)(?:/|$)).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
