@@ -119,5 +119,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/m.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/m",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }

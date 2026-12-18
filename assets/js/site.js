@@ -12,6 +12,8 @@ const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const eoe = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 const reduceMQ = matchMedia('(prefers-reduced-motion:reduce)');
+/* lite: phones and touch-first tablets (set in the head of index.html). No three.js and no Lenis; the hero and shaft show stills. */
+const LITE = !!window.__lite;
 const PIN_Q = '(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (min-height:700px)';
 const pinMQ = matchMedia(PIN_Q);
 let pinned = pinMQ.matches;
@@ -43,7 +45,7 @@ $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', flipTheme))
 let lenis = null;
 let lenisBusy = false;
 async function startLenis() {
-  if (lenis || lenisBusy || reduceMQ.matches) return;
+  if (LITE || lenis || lenisBusy || reduceMQ.matches) return;
   lenisBusy = true;
   try {
     const m = await import('lenis');
@@ -425,7 +427,33 @@ if (socScene) {
 /* builds filter */
 const grid = $('#builds-grid');
 const cards = $$('.card', grid);
+/* phones: the first six builds, then one tap shows the rest (the filter also shows everything it matches) */
+const CLIP_AT = 6;
+const phoneMQ = matchMedia('(max-width:599px)');
+let moreBtn = null;
+function unclipBuilds() {
+  if (!moreBtn) return;
+  grid.classList.remove('is-clipped');
+  moreBtn.remove(); moreBtn = null;
+  balanceGrid();
+}
+if (phoneMQ.matches && cards.length > CLIP_AT + 2) {
+  cards.forEach((c, idx) => { if (idx >= CLIP_AT) c.classList.add('is-extra'); });
+  grid.classList.add('is-clipped');
+  moreBtn = document.createElement('button');
+  moreBtn.type = 'button';
+  moreBtn.className = 'btn btn-ghost builds-more';
+  moreBtn.textContent = 'Show all ' + cards.length + ' builds';
+  moreBtn.addEventListener('click', () => {
+    const first = cards[CLIP_AT];
+    unclipBuilds();
+    if (first) { const a = first.querySelector('a,summary,button'); if (a) a.focus({ preventScroll: true }); }
+  });
+  grid.after(moreBtn);
+  phoneMQ.addEventListener('change', (e) => { if (!e.matches) unclipBuilds(); });
+}
 const filterSeg = initSeg($('[data-seg="filter"]'), (v) => {
+  unclipBuilds();
   cards.forEach((c, idx) => {
     const match = v === 'all' || c.dataset.cat === v;
     clearTimeout(c._t);
@@ -553,6 +581,7 @@ function heroClear() {
   return heroText.getBoundingClientRect().right - heroEl.getBoundingClientRect().left;
 }
 async function mountHero() {
+  if (LITE) { heroEl.dataset.webgl = 'off'; $('#hero-fallback').classList.add('on'); return; }
   try {
     const m = await import('./hero.js');
     heroInst = m.mount(heroEl, { theme: getTheme(), reducedMotion: reduceMQ.matches, clearLeft: heroClear });
@@ -569,6 +598,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 /* ------------------------------------------------------------------ showcases */
 function mountShow(el, scene) {
   const name = el.dataset.show;
+  if (LITE && name === 'shaft') { el.dataset.state = 'still'; return; }
   el.dataset.state = 'loading';
   const fb = $('.show-fallback', el);
   import('./show-' + name + '.js').then((m) => {

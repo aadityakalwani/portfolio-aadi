@@ -631,3 +631,54 @@ html:not(.js) .lstm-fig{display:block}
 .next-cue:hover span{background:var(--accent);color:#fff}
 @keyframes next-cue{0%,100%{transform:translateY(-3px)}50%{transform:translateY(7px)}}
 @media (prefers-reduced-motion:reduce){.next-cue{transition:none;transform:none}.next-cue i{animation:none}}
+
+/* ---------- lite mode (phones and touch-first tablets, html.lite set in the head) ----------
+   Same page, no three.js. The hero and shaft scenes show stills; everything else is the real page. */
+.lite-still{display:none}
+.lite-still img{display:block;width:100%;height:auto}
+.lite-still .still-dark,:root[data-theme="dark"] .lite-still .still-light{display:none}
+:root[data-theme="dark"] .lite-still .still-dark{display:block}
+html.lite #hero-stage{display:none}
+html.lite .lite-hero{display:block;order:2;position:relative;z-index:2;width:min(100% - 2*var(--gutter),var(--maxw));margin:8px auto 14px}
+html.lite .lite-hero img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+html.lite .lite-hero figcaption{margin-top:10px;font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+html.lite .hero-fallback.on{padding-bottom:36px}
+html.lite .hero-fallback li{display:flex;align-items:center;gap:10px;padding:13px 14px;line-height:1.25}
+html.lite .hero-fallback li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash)}
+html.lite #show-shaft{min-height:0}
+html.lite .show[data-state="still"] .lite-shaft{display:block}
+html.lite .show[data-state="still"] .show-fallback{display:block;padding:14px 18px 18px;font-size:var(--fs-sm)}
+html.lite #shaft .panel-hint{display:none}
+html.lite .vid-btn{display:none}
+
+/* ---------- phones (all modes) ---------- */
+@media (max-width:599px){
+  /* proof stats: a 2x2 grid plus one full-width row, instead of a carousel that hides four of five */
+  .stats{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0;
+    -webkit-mask-image:none;mask-image:none;border-bottom:0}
+  .stat{padding:22px 0 20px 16px;gap:8px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat:nth-child(odd){border-left:0;padding-left:0;padding-right:12px}
+  .stat:last-child{grid-column:1 / -1;border-left:0;padding-left:0;flex-direction:row;align-items:baseline;gap:14px}
+  .stat .t-stat{font-size:clamp(2.1rem,10vw,2.6rem)}
+  .about-photo{max-width:300px}
+  .photo-frame{aspect-ratio:1/1}
+}
+/* touch: 44px targets on the small text controls */
+@media (pointer:coarse){
+  .case-more summary{min-height:44px}
+  .nav-right .btn-sm{min-height:44px}
+  .seg button{min-height:44px}
+  .tlink{min-height:44px;display:inline-flex;align-items:center}
+}
+/* the red-team console on a phone: one expanded probe at a time, the rest one line each */
+#show-fifth9 .f9c--xs .f9c__row:not([data-s="active"]) .f9c__prompt,
+#show-fifth9 .f9c--xs .f9c__row:not([data-s="active"]) .f9c__chips{display:none}
+#show-fifth9 .f9c--xs .f9c__row{padding:8px 10px}
+#show-fifth9 .f9c--xs .f9c__log{max-height:132px;overflow:hidden}
+.grid.is-clipped .card.is-extra{display:none}
+.builds-more{display:flex;width:100%;margin-top:16px;min-height:52px}
+@media (max-width:599px){
+  .socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .socials a{justify-content:center;padding-inline:8px;min-height:44px}
+}
+.t-eyebrow,.status{text-wrap:balance}
