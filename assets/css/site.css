@@ -674,7 +674,8 @@ html.lite .vid-btn{display:none}
 #show-fifth9 .f9c--xs .f9c__row:not([data-s="active"]) .f9c__prompt,
 #show-fifth9 .f9c--xs .f9c__row:not([data-s="active"]) .f9c__chips{display:none}
 #show-fifth9 .f9c--xs .f9c__row{padding:8px 10px}
-#show-fifth9 .f9c--xs .f9c__log{max-height:132px;overflow:hidden}
+#show-fifth9 .f9c--xs .f9c__log{max-height:132px;min-height:0;overflow:hidden}
+#show-fifth9 .f9c--xs .f9c__col>.f9c__panel{flex:none}
 .grid.is-clipped .card.is-extra{display:none}
 .builds-more{display:flex;width:100%;margin-top:16px;min-height:52px}
 @media (max-width:599px){
@@ -682,3 +683,7 @@ html.lite .vid-btn{display:none}
   .socials a{justify-content:center;padding-inline:8px;min-height:44px}
 }
 .t-eyebrow,.status{text-wrap:balance}
+@media (pointer:coarse){
+  #show-soc .socx__lg,#show-drones .tbd-chip,#show-drones .tbd-auto{min-height:44px}
+}
+html.lite .lite-shaft img{max-width:560px;margin-inline:auto}
