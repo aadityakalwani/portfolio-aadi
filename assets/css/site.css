@@ -718,3 +718,106 @@ html.lite .fig1{max-width:560px}
 .f1-bar--ml{fill:var(--accent);transition-delay:.3s}
 .js .fig1:not(.is-in) .f1-bar{transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){.js .fig1 .f1-bar{transform:none}}
+
+/* ---------- fig.1 concepts (branch preview): ?fig1=a|b|c picks one, no parameter keeps the diagram above ---------- */
+.fig1x{display:none}
+html.lite .fig1x{display:none}
+html.lite[data-fig1="a"] #fig1-a,html.lite[data-fig1="b"] #fig1-b,html.lite[data-fig1="c"] #fig1-c{display:block}
+html.lite[data-fig1] .fig1--orig{display:none}
+html.lite[data-fig1="a"] .hero-fallback{display:none!important}
+html.lite .fig1x{max-width:560px}
+.fig1x .fig1-card{font-family:var(--font-sans)}
+.fig1x p{margin:0}
+.fx-read{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fx-meta{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent-text)}
+.fx-name{font-family:var(--font-display);font-size:25px;line-height:1.1;margin:5px 0 4px!important;color:var(--text)}
+.fx-line{font-size:13.5px;line-height:1.45;color:var(--text-2)}
+.fx-go{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:13.5px;font-weight:600;color:var(--accent-text);text-decoration:none}
+.fx-go:focus-visible{outline:none;box-shadow:var(--shadow-focus);border-radius:6px}
+
+/* a: twenty builds as a periodic table */
+.pt-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+.pt-big{flex:none;font-family:var(--font-display);font-size:66px;line-height:.78;color:var(--text);letter-spacing:-.02em}
+.pt-sub{font-size:13px;line-height:1.4;color:var(--text-2)}
+.pt-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.pt-g{font-size:9.5px;font-weight:600;color:var(--text-muted);padding:0 0 3px 2px;white-space:nowrap;overflow:hidden}
+.pt-g:first-child{color:var(--accent-text)}
+.pt-el{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:60px;padding:5px;border-radius:9px;border:1px solid var(--line-strong);
+  background:var(--card-raised);color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.pt-n{font-size:9px;font-weight:600;line-height:1;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.pt-s{font-family:var(--font-display);font-size:25px;line-height:1;align-self:center;margin-top:-3px}
+.pt-nm{font-size:9.5px;font-weight:500;line-height:1.1;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-el--lead{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pt-el--lead .pt-n,.pt-el--lead .pt-nm{color:rgba(255,255,255,.82)}
+.pt-el:not(.pt-el--lead)[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-wash)}
+.pt-el[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent)}
+.pt-el:focus-visible{outline:none;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--focus)}
+.pt .fx-read{min-height:150px}
+.js .fig1x:not(.is-in) .pt-el{opacity:0;transform:translateY(6px)}
+.pt-el{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out),border-color .2s,background-color .2s,box-shadow .2s}
+
+/* b: one drive, two gauges; the line on each gauge is the true charge */
+.gg{--gg-rose:#B4375A}
+:root[data-theme="dark"] .gg{--gg-rose:var(--rose)}
+.gg-head{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.gg-cap{white-space:nowrap;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-muted)}
+.gg-big{margin-top:4px!important;font-family:var(--font-display);font-size:70px;line-height:.85;color:var(--text)}
+.gg-big span{display:inline-block;min-width:1.05em;text-align:right}
+.gg-big small{font-size:.42em;margin-left:3px;color:var(--text-2)}
+.gg-note{max-width:150px;padding-bottom:4px;font-size:12.5px;line-height:1.4;color:var(--text-2)}
+.gg-row{margin-top:14px}
+.gg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.gg-lab{font-size:13px;font-weight:500;color:var(--text)}
+.gg--ml .gg-lab{color:var(--accent-text);font-weight:600}
+.gg-read{font-size:12px;color:var(--text-muted);white-space:nowrap}
+.gg-read b{font-size:15px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.gg-svg{display:block;width:100%;height:auto;overflow:visible}
+.gg-body{fill:var(--card-raised);stroke:var(--line-strong);stroke-width:1.5}
+.gg-nub{fill:var(--line-strong)}
+.gg-fill{fill:var(--slate-2)}
+.gg--ml .gg-fill{fill:var(--accent)}
+.gg-gap{fill:var(--gg-rose);opacity:.9}
+.gg--ml .gg-gap{fill:var(--accent-text)}
+.gg-true{stroke:var(--text);stroke-width:2.5;stroke-linecap:round}
+.gg-badge{margin-top:6px!important;font-size:12.5px;font-weight:600;color:var(--gg-rose);transition:opacity .4s ease}
+.gg--ml .gg-badge{color:var(--accent-text)}
+.gg[data-run] .gg-badge{opacity:0}
+.gg-foot{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px}
+.gg-time{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.gg-time i{display:block;height:100%;background:var(--text-muted);transform-origin:0 50%}
+.gg-tl{font-size:11px;color:var(--text-muted);white-space:nowrap}
+.gg-replay{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:600 13px var(--font-sans);cursor:pointer}
+.gg-replay[hidden]{display:none}
+.gg-replay:hover{color:var(--accent);border-color:var(--accent)}
+.gg-replay:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+
+/* c: every build placed from physics to production; the models column is the through-line */
+.sp{--sp-l:74px}
+.sp-intro{margin-bottom:14px!important;font-size:13.5px;line-height:1.45;color:var(--text-2)}
+.sp-intro b{color:var(--text);font-weight:600}
+.sp-grid{position:relative}
+.sp-heads{display:grid;grid-template-columns:var(--sp-l) 1fr;align-items:end;padding-bottom:4px}
+.sp-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.sp-h{font-size:9px;letter-spacing:-.01em;font-weight:600;color:var(--text-muted);text-align:center;white-space:nowrap}
+.sp-h--thru{color:var(--accent-text)}
+.sp-band{position:absolute;top:0;bottom:0;left:calc(var(--sp-l) + (100% - var(--sp-l)) * .4);width:calc((100% - var(--sp-l)) * .2);border-radius:10px;background:var(--accent-wash);box-shadow:inset 0 0 0 1px var(--accent-ring);opacity:.8;pointer-events:none}
+.sp-row{position:relative;z-index:1;display:grid;grid-template-columns:var(--sp-l) 1fr;align-items:center;width:100%;min-height:40px;margin:0;padding:0;border:0;border-radius:8px;
+  background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-row:focus-visible{outline:none;box-shadow:0 0 0 2px var(--focus)}
+.sp-lab{font-size:12.5px;font-weight:500;color:var(--text);padding-left:4px;white-space:nowrap}
+.sp-row[aria-pressed="true"] .sp-lab{color:var(--accent-text);font-weight:600}
+.sp-track{position:relative;display:block;height:40px;
+  background:radial-gradient(circle,var(--line-strong) 1.5px,transparent 2px) 0 50%/20% 100% repeat-x}
+.sp-bar{position:absolute;top:50%;height:12px;margin-top:-6px;left:calc((var(--a) - 1) * 20% + 5px);width:calc((var(--b) - var(--a) + 1) * 20% - 10px);
+  border-radius:999px;background:var(--text-2);transform-origin:0 50%;transition:transform .9s var(--ease-out) calc(var(--i) * 70ms),background-color .2s}
+.sp-row[aria-pressed="true"] .sp-bar{background:var(--accent)}
+.sp-row--next{margin-top:6px;border-top:1px dashed var(--line-strong);border-radius:0}
+.sp-row--next .sp-lab{font-family:var(--font-display);font-size:17px;color:var(--accent-text)}
+.sp-row--next .sp-bar{display:flex;align-items:center;justify-content:center;height:22px;margin-top:-11px;background:var(--card);border:1.5px dashed var(--accent)}
+.sp-bar-t{font-size:10.5px;font-weight:600;color:var(--accent-text);white-space:nowrap}
+.sp-row--next[aria-pressed="true"] .sp-bar{background:var(--accent-wash)}
+.js .fig1x:not(.is-in) .sp-bar{transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){
+  .js .fig1x .pt-el,.js .fig1x .sp-bar,.js .fig1x:not(.is-in) .pt-el,.js .fig1x:not(.is-in) .sp-bar{opacity:1;transform:none;transition:none}
+  .gg-badge{transition:none}
+}
