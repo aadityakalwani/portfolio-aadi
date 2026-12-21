@@ -888,6 +888,7 @@ function mountInner(container, opts, theme0) {
     listeners.length = 0;
     try { ro.disconnect(); } catch (e) { /* noop */ }
     try { io.disconnect(); } catch (e) { /* noop */ }
+    try { playIO.disconnect(); } catch (e) { /* noop */ }
     cancelAnimationFrame(raf);
     cancelAnimationFrame(rafOnce);
   }
@@ -951,18 +952,28 @@ function mountInner(container, opts, theme0) {
     entries.forEach(function (en) {
       visible = en.isIntersecting;
       root.classList.toggle(P + '--paused', !visible);
-      if (visible) {
-        if (!started) {
-          started = true;
-          startPlay(7000);
-        } else {
-          kick();
-          requestDraw();
-        }
-      }
+      if (visible) { kick(); requestDraw(); }
     });
   }, { threshold: 0.12 });
   io.observe(root);
+
+  /* play on reach: the drive cycle starts when the plot itself is in view, not when the top of this tall card peeks in.
+     On a phone the card is taller than the screen, so a start keyed to the card ran the cycle out below the fold.
+     If the reader scrolls away before it finishes, it plays from the start next time the plot comes into view. */
+  const playIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.35) {
+        if (!started) {
+          started = true;
+          visible = true;
+          startPlay(cyc === 'paris' ? 7000 : 5200);
+        }
+      } else if (!en.isIntersecting && playing && hover === null) {
+        started = false;
+      }
+    });
+  }, { threshold: [0, 0.35] });
+  playIO.observe(plot);
 
   on(document, 'visibilitychange', function () { if (!document.hidden) { kick(); requestDraw(); } });
 

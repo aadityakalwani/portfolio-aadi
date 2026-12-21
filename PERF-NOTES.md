@@ -36,7 +36,7 @@ None required. Possible: stop the idle rAF loop in site.js when nothing moves.
 ## 18 Dec 2026: m.html retired, lite mode on the real page
 Phones now load index.html. The head script sets html.lite (width < 768, or coarse pointer with no hover) and does not redirect.
 In lite mode site.js runs, but it skips Lenis, hero.js and show-shaft.js, so three.js is never requested.
-The hero and shaft scenes show stills (assets/stills/*.webp, light and dark). The 2D showcases (soc, winkit, drones, fifth9) run as normal; they do not import three.
+The shaft scene shows a still (assets/stills/shaft-*.webp, light and dark). Since 21 Dec 2026 the hero shows fig.1, an inline SVG of the battery paper (sensors, LSTM, state of charge, error against coulomb counting), not a still of the forward pass. The 2D showcases (soc, winkit, drones, fifth9) run as normal; they do not import three.
 middleware.js and m.html are deleted. vercel.json sends /m.html and /m to / (308).
 Phone weight after a full scroll (local, uncompressed): 587 KB over 16 requests, 0 three/hero/lenis requests. FCP 336 ms local.
 ?view=3d still forces the full 3D page on any device.
