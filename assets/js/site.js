@@ -183,7 +183,11 @@ function layoutNavInd() {
 function setActive(id) {
   if (id === activeSec) return;
   activeSec = id;
-  navAnchors.forEach((a) => a.classList.toggle('is-active', a.dataset.sec === id));
+  navAnchors.forEach((a) => {
+    const on = a.dataset.sec === id;
+    a.classList.toggle('is-active', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
   layoutNavInd();
 }
 

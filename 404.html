@@ -76,7 +76,7 @@ h1 em{font-style:normal}
     <p class="kicker">Error 404</p>
     <p class="code" aria-hidden="true">404</p>
     <h1>This page went <em style="white-space:nowrap">off-nominal</em>.</h1>
-    <p class="lede">Whatever you were looking for is not here. The link might be old, mistyped, or a build that never made it past the prototype stage. The rest of the site is intact.</p>
+    <p class="lede">Whatever you were looking for is not here. The link might be old, mistyped or a build that never made it past the prototype stage. The rest of the site is intact.</p>
     <p class="path" id="path" hidden></p>
     <div class="cta">
       <a class="btn btn-primary" href="/">Back to the home page</a>
@@ -94,10 +94,11 @@ h1 em{font-style:normal}
   </div>
 </main>
 <footer class="footer">
-  <p>© 2026 Aaditya Kalwani · Aerospace Engineering, University of Bath</p>
+  <p>© <span data-year>2026</span> Aaditya Kalwani · Aerospace Engineering, University of Bath</p>
 </footer>
 <script>
 (function(){try{var p=document.getElementById('path');p.textContent='Requested: '+location.pathname;p.hidden=false;}catch(e){}})();
 </script>
+<script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>
